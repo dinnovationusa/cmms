@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniCMMS Pro — Sistema de Gestión de Mantenimiento Universitario</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash-screen">
+  <div class="splash-content">
+    <div class="splash-logo">
+      <i class="fa-solid fa-building-columns"></i>
+    </div>
+    <h1 class="splash-title">UniCMMS <span>Pro</span></h1>
+    <p class="splash-subtitle">Sistema de Gestión de Activos y Mantenimiento Universitario</p>
+     <p class="splash-subtitle">by Digital Innovation Solutions SAC</p>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    <p class="splash-loading">Inicializando módulos avanzados...</p>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <i class="fa-solid fa-building-columns brand-icon"></i>
+        <div class="brand-text">
+          <span class="brand-name">UniCMMS</span>
+          <span class="brand-badge">DIGITAL PRO</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Colapsar menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Buscar módulo..." id="sidebarSearch" />
+    </div>
+
+    <div class="sidebar-nav" id="sidebarNav">
+
+      <div class="nav-group-label">PRINCIPAL</div>
+      <a class="nav-item active" data-section="dashboard">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard Ejecutivo</span>
+        <div class="nav-badge badge-success">Live</div>
+      </a>
+      <a class="nav-item" data-section="digital-twin">
+        <i class="fa-solid fa-cube"></i><span>Visor 3D / Digital Twin</span>
+        <div class="nav-badge badge-primary">IoT</div>
+      </a>
+
+      <div class="nav-group-label">OPERACIONES</div>
+      <a class="nav-item" data-section="assets">
+        <i class="fa-solid fa-sitemap"></i><span>Activos y Jerarquía</span>
+      </a>
+      <a class="nav-item" data-section="workorders">
+        <i class="fa-solid fa-wrench"></i><span>Órdenes de Trabajo</span>
+        <div class="nav-badge badge-warning">12</div>
+      </a>
+      <a class="nav-item" data-section="preventive">
+        <i class="fa-solid fa-calendar-check"></i><span>Mantenimiento Preventivo</span>
+      </a>
+      <a class="nav-item" data-section="gantt">
+        <i class="fa-solid fa-diagram-gantt"></i><span>Gantt de Planificación</span>
+      </a>
+
+      <div class="nav-group-label">LOGÍSTICA</div>
+      <a class="nav-item" data-section="inventory">
+        <i class="fa-solid fa-boxes-stacked"></i><span>Inventario y Almacén</span>
+      </a>
+      <a class="nav-item" data-section="purchasing">
+        <i class="fa-solid fa-cart-flatbed"></i><span>Compras y Adquisiciones</span>
+      </a>
+
+      <div class="nav-group-label">CAPITAL HUMANO</div>
+      <a class="nav-item" data-section="hr">
+        <i class="fa-solid fa-users-gear"></i><span>Recursos Humanos</span>
+      </a>
+      <a class="nav-item" data-section="contracts">
+        <i class="fa-solid fa-file-contract"></i><span>Contratos Externos</span>
+      </a>
+      <a class="nav-item" data-section="selfservice">
+        <i class="fa-solid fa-headset"></i><span>Portal Auto-Servicio</span>
+      </a>
+
+      <div class="nav-group-label">INTELIGENCIA</div>
+      <a class="nav-item" data-section="bi">
+        <i class="fa-solid fa-chart-mixed"></i><span>BI &amp; Reportería</span>
+      </a>
+      <a class="nav-item" data-section="ai">
+        <i class="fa-solid fa-brain-circuit"></i><span>Motor IA / ML</span>
+        <div class="nav-badge badge-primary">AI</div>
+      </a>
+      <a class="nav-item" data-section="ar">
+        <i class="fa-solid fa-glasses"></i><span>AR &amp; Asistencia Remota</span>
+      </a>
+
+      <div class="nav-group-label">SOSTENIBILIDAD</div>
+      <a class="nav-item" data-section="sustainability">
+        <i class="fa-solid fa-leaf"></i><span>Energía &amp; ESG</span>
+      </a>
+      <a class="nav-item" data-section="compliance">
+        <i class="fa-solid fa-shield-check"></i><span>Cumplimiento GRC</span>
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar">JT</div>
+      <div class="user-info">
+        <span class="user-name">Jorge Toledo</span>
+        <span class="user-role">Administrador Sistema</span>
+      </div>
+      <button class="btn-icon" title="Configuración"><i class="fa-solid fa-gear"></i></button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div id="main-content">
+
+    <!-- TOP HEADER -->
+    <header id="top-header">
+      <div class="header-left">
+        <h2 id="page-title">Dashboard Ejecutivo</h2>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb" id="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">UniCMMS</a></li>
+            <li class="breadcrumb-item active">Dashboard</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="header-time" id="header-time">--:--:--</div>
+        <button class="btn-icon" id="themeToggle" title="Cambiar tema">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="btn-icon position-relative" title="Notificaciones" data-bs-toggle="offcanvas" data-bs-target="#notificationsPanel">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="btn-header-action" onclick="navigateTo('workorders')">
+          <i class="fa-solid fa-plus"></i> Nueva OT
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT SECTIONS -->
+    <div id="sections-container">
+
+      <!-- ========== SECTION: DASHBOARD ========== -->
+      <section id="section-dashboard" class="content-section active">
+        <!-- KPI BAR -->
+        <div class="kpi-bar">
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:rgba(99,102,241,0.15);color:#6366f1"><i class="fa-solid fa-list-check"></i></div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="247">0</div>
+              <div class="kpi-label">OT Activas</div>
+            </div>
+            <div class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +8%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:rgba(16,185,129,0.15);color:#10b981"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="1842">0</div>
+              <div class="kpi-label">OT Completadas (mes)</div>
+            </div>
+            <div class="kpi-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:rgba(245,158,11,0.15);color:#f59e0b"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="18">0</div>
+              <div class="kpi-label">Alertas Críticas</div>
+            </div>
+            <div class="kpi-trend down"><i class="fa-solid fa-arrow-trend-down"></i> -3%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:rgba(6,182,212,0.15);color:#06b6d4"><i class="fa-solid fa-stopwatch"></i></div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="4" data-suffix=".2h">0</div>
+              <div class="kpi-label">MTTR Promedio</div>
+            </div>
+            <div class="kpi-trend up"><i class="fa-solid fa-arrow-trend-down"></i> -0.5h</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:rgba(139,92,246,0.15);color:#8b5cf6"><i class="fa-solid fa-dollar-sign"></i></div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="84" data-suffix="%">0</div>
+              <div class="kpi-label">Ejecución Presupuesto</div>
+            </div>
+            <div class="kpi-trend neutral"><i class="fa-solid fa-minus"></i> normal</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon" style="background:rgba(239,68,68,0.15);color:#ef4444"><i class="fa-solid fa-plug-circle-exclamation"></i></div>
+            <div class="kpi-data">
+              <div class="kpi-value" data-target="3">0</div>
+              <div class="kpi-label">Equipos Fuera de Servicio</div>
+            </div>
+            <div class="kpi-trend down"><i class="fa-solid fa-arrow-trend-down"></i> -2</div>
+          </div>
+        </div>
+
+        <!-- MAIN GRID -->
+        <div class="dashboard-grid">
+          <!-- Campus Map -->
+          <div class="dash-card campus-map-card">
+            <div class="card-header-custom">
+              <h3><i class="fa-solid fa-map"></i> Mapa del Campus</h3>
+              <div class="card-actions">
+                <span class="live-dot"></span><span class="live-label">En vivo</span>
+                <button class="btn-sm-action" onclick="navigateTo('digital-twin')"><i class="fa-solid fa-cube"></i> Ver 3D</button>
+              </div>
+            </div>
+            <div class="campus-map-container">
+              <svg id="campus-svg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet">
+                <!-- Ground -->
+                <rect width="900" height="500" fill="#0d1117" rx="8"/>
+                <!-- Roads -->
+                <rect x="0" y="230" width="900" height="20" fill="#1e293b" opacity="0.8"/>
+                <rect x="430" y="0" width="20" height="500" fill="#1e293b" opacity="0.8"/>
+                <rect x="0" y="380" width="900" height="18" fill="#1e293b" opacity="0.6"/>
+                <!-- Trees / Green areas -->
+                <ellipse cx="80" cy="80" rx="50" ry="30" fill="#14532d" opacity="0.4"/>
+                <ellipse cx="820" cy="420" rx="60" ry="35" fill="#14532d" opacity="0.4"/>
+                <ellipse cx="200" cy="380" rx="40" ry="25" fill="#14532d" opacity="0.3"/>
+                <ellipse cx="700" cy="60" rx="45" ry="28" fill="#14532d" opacity="0.3"/>
+
+                <!-- Building: Rectoría -->
+                <g class="campus-building" data-id="rectoria" data-name="Rectoría" data-ot="5" data-alerts="0" data-status="ok">
+                  <rect x="50" y="100" width="160" height="110" rx="4" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1.5"/>
+                  <rect x="50" y="100" width="160" height="18" rx="4" fill="#3b82f6"/>
+                  <text x="130" y="113" text-anchor="middle" fill="white" font-size="9" font-weight="bold">RECTORÍA</text>
+                  <text x="130" y="175" text-anchor="middle" fill="#94a3b8" font-size="8">5 OT · 0 Alertas</text>
+                  <circle cx="195" cy="103" r="6" fill="#10b981" class="status-dot"/>
+                </g>
+
+                <!-- Building: Ingeniería -->
+                <g class="campus-building" data-id="ingenieria" data-name="Fac. Ingeniería" data-ot="38" data-alerts="3" data-status="warning">
+                  <rect x="250" y="60" width="160" height="140" rx="4" fill="#3b1f00" stroke="#f59e0b" stroke-width="1.5"/>
+                  <rect x="250" y="60" width="160" height="18" rx="4" fill="#f59e0b"/>
+                  <text x="330" y="73" text-anchor="middle" fill="white" font-size="9" font-weight="bold">FAC. INGENIERÍA</text>
+                  <text x="330" y="180" text-anchor="middle" fill="#94a3b8" font-size="8">38 OT · 3 Alertas</text>
+                  <circle cx="395" cy="63" r="6" fill="#f59e0b" class="status-dot pulse-warn"/>
+                </g>
+
+                <!-- Building: Ciencias -->
+                <g class="campus-building" data-id="ciencias" data-name="Fac. Ciencias" data-ot="21" data-alerts="1" data-status="warning">
+                  <rect x="470" y="60" width="150" height="130" rx="4" fill="#1e2a3b" stroke="#6366f1" stroke-width="1.5"/>
+                  <rect x="470" y="60" width="150" height="18" rx="4" fill="#6366f1"/>
+                  <text x="545" y="73" text-anchor="middle" fill="white" font-size="9" font-weight="bold">FAC. CIENCIAS</text>
+                  <text x="545" y="175" text-anchor="middle" fill="#94a3b8" font-size="8">21 OT · 1 Alerta</text>
+                  <circle cx="605" cy="63" r="6" fill="#f59e0b" class="status-dot"/>
+                </g>
+
+                <!-- Building: Medicina -->
+                <g class="campus-building" data-id="medicina" data-name="Fac. Medicina" data-ot="44" data-alerts="2" data-status="critical">
+                  <rect x="670" y="80" width="180" height="130" rx="4" fill="#3b0f0f" stroke="#ef4444" stroke-width="1.5"/>
+                  <rect x="670" y="80" width="180" height="18" rx="4" fill="#ef4444"/>
+                  <text x="760" y="93" text-anchor="middle" fill="white" font-size="9" font-weight="bold">FAC. MEDICINA</text>
+                  <text x="760" y="195" text-anchor="middle" fill="#94a3b8" font-size="8">44 OT · 2 Críticas</text>
+                  <circle cx="835" cy="83" r="6" fill="#ef4444" class="status-dot pulse-crit"/>
+                </g>
+
+                <!-- Building: Biblioteca -->
+                <g class="campus-building" data-id="biblioteca" data-name="Biblioteca Central" data-ot="8" data-alerts="0" data-status="ok">
+                  <rect x="50" y="260" width="200" height="100" rx="4" fill="#0f2b1a" stroke="#10b981" stroke-width="1.5"/>
+                  <rect x="50" y="260" width="200" height="18" rx="4" fill="#10b981"/>
+                  <text x="150" y="273" text-anchor="middle" fill="white" font-size="9" font-weight="bold">BIBLIOTECA CENTRAL</text>
+                  <text x="150" y="350" text-anchor="middle" fill="#94a3b8" font-size="8">8 OT · Operativo</text>
+                  <circle cx="235" cy="263" r="6" fill="#10b981" class="status-dot"/>
+                </g>
+
+                <!-- Building: Laboratorios -->
+                <g class="campus-building" data-id="labs" data-name="Laboratorios" data-ot="29" data-alerts="2" data-status="warning">
+                  <rect x="310" y="260" width="170" height="110" rx="4" fill="#2a1a3b" stroke="#8b5cf6" stroke-width="1.5"/>
+                  <rect x="310" y="260" width="170" height="18" rx="4" fill="#8b5cf6"/>
+                  <text x="395" y="273" text-anchor="middle" fill="white" font-size="9" font-weight="bold">LABORATORIOS</text>
+                  <text x="395" y="360" text-anchor="middle" fill="#94a3b8" font-size="8">29 OT · 2 Alertas</text>
+                  <circle cx="465" cy="263" r="6" fill="#f59e0b" class="status-dot pulse-warn"/>
+                </g>
+
+                <!-- Building: Deportes -->
+                <g class="campus-building" data-id="deportes" data-name="Centro Deportivo" data-ot="6" data-alerts="0" data-status="ok">
+                  <rect x="540" y="260" width="160" height="100" rx="4" fill="#0f2b1a" stroke="#10b981" stroke-width="1.5"/>
+                  <rect x="540" y="260" width="160" height="18" rx="4" fill="#10b981"/>
+                  <text x="620" y="273" text-anchor="middle" fill="white" font-size="9" font-weight="bold">CENTRO DEPORTIVO</text>
+                  <text x="620" y="350" text-anchor="middle" fill="#94a3b8" font-size="8">6 OT · Operativo</text>
+                  <circle cx="685" cy="263" r="6" fill="#10b981" class="status-dot"/>
+                </g>
+
+                <!-- Building: Administración -->
+                <g class="campus-building" data-id="admin" data-name="Administración" data-ot="11" data-alerts="0" data-status="ok">
+                  <rect x="720" y="260" width="150" height="100" rx="4" fill="#0f1e2b" stroke="#06b6d4" stroke-width="1.5"/>
+                  <rect x="720" y="260" width="150" height="18" rx="4" fill="#06b6d4"/>
+                  <text x="795" y="273" text-anchor="middle" fill="white" font-size="9" font-weight="bold">ADMINISTRACIÓN</text>
+                  <text x="795" y="350" text-anchor="middle" fill="#94a3b8" font-size="8">11 OT · Operativo</text>
+                  <circle cx="855" cy="263" r="6" fill="#10b981" class="status-dot"/>
+                </g>
+
+                <!-- Auditorium -->
+                <g class="campus-building" data-id="auditorio" data-name="Auditorio Principal" data-ot="4" data-alerts="0" data-status="ok">
+                  <ellipse cx="200" cy="440" rx="120" ry="40" fill="#1a1a2e" stroke="#6366f1" stroke-width="1.5"/>
+                  <text x="200" y="444" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="bold">AUDITORIO</text>
+                </g>
+
+                <!-- Parking -->
+                <g>
+                  <rect x="490" y="415" width="120" height="65" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+                  <text x="550" y="452" text-anchor="middle" fill="#475569" font-size="9">ESTACIONAMIENTO</text>
+                </g>
+
+                <!-- Legend -->
+                <g transform="translate(10, 460)">
+                  <circle cx="8" cy="8" r="5" fill="#10b981"/><text x="18" y="12" fill="#94a3b8" font-size="8">Operativo</text>
+                  <circle cx="75" cy="8" r="5" fill="#f59e0b"/><text x="85" y="12" fill="#94a3b8" font-size="8">Alerta</text>
+                  <circle cx="130" cy="8" r="5" fill="#ef4444"/><text x="140" y="12" fill="#94a3b8" font-size="8">Crítico</text>
+                </g>
+              </svg>
+              <!-- Building Info Tooltip -->
+              <div id="building-tooltip" class="building-tooltip" style="display:none;">
+                <div class="tooltip-title" id="tt-name">-</div>
+                <div class="tooltip-stats">
+                  <div class="tt-stat"><span id="tt-ot">-</span><label>OT Abiertas</label></div>
+                  <div class="tt-stat"><span id="tt-alerts">-</span><label>Alertas</label></div>
+                  <div class="tt-stat"><span id="tt-status">-</span><label>Estado</label></div>
+                </div>
+                <button class="btn-tooltip" onclick="navigateTo('workorders')">Ver OT <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="dash-right-col">
+            <!-- AI Insights -->
+            <div class="dash-card ai-insight-card">
+              <div class="card-header-custom">
+                <h3><i class="fa-solid fa-brain-circuit" style="color:#8b5cf6"></i> IA: Insight del Día</h3>
+                <div class="ai-badge">Powered by UniAI</div>
+              </div>
+              <div class="ai-content">
+                <div class="ai-chip">
+                  <div class="ai-chip-icon"><i class="fa-solid fa-droplet"></i></div>
+                  <div class="ai-chip-text">
+                    <p id="ai-insight-text" class="mb-0">La <strong>Facultad de Ingeniería</strong> ha registrado un <strong>30% más de fugas de agua</strong> este mes en comparación con el anterior. Se recomiendan 3 OT preventivas inmediatas en tuberías del sótano.</p>
+                  </div>
+                </div>
+                <div class="ai-actions mt-2">
+                  <button class="btn-ai-action" onclick="createEmergencyOT('plomeria','Ingeniería')"><i class="fa-solid fa-plus"></i> Generar OT Automática</button>
+                  <button class="btn-ai-secondary"><i class="fa-solid fa-refresh"></i> Nuevo insight</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="dash-card activity-card">
+              <div class="card-header-custom">
+                <h3><i class="fa-solid fa-bolt"></i> Actividad Reciente</h3>
+                <span class="live-dot"></span>
+              </div>
+              <div class="activity-feed" id="activityFeed">
+                <div class="activity-item">
+                  <div class="act-icon success"><i class="fa-solid fa-check"></i></div>
+                  <div class="act-body"><strong>OT-2841</strong> completada — Cambio de filtros HVAC Laboratorio Q-3<br><small class="text-muted">Técnico: Carlos Mendez · hace 5 min</small></div>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon warning"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                  <div class="act-body"><strong>Alerta IoT</strong> — Temperatura del Chiller 2 supera umbral: 28.4°C<br><small class="text-muted">Edificio HVAC Central · hace 12 min</small></div>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon primary"><i class="fa-solid fa-wrench"></i></div>
+                  <div class="act-body"><strong>OT-2845</strong> creada por IA — Falla detectada en elevador Torre A<br><small class="text-muted">Sistema AutoGen · hace 18 min</small></div>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon info"><i class="fa-solid fa-box"></i></div>
+                  <div class="act-body"><strong>Stock bajo</strong> — Filtros HVAC 16x20 por debajo del mínimo (2 unidades)<br><small class="text-muted">Almacén Central · hace 34 min</small></div>
+                </div>
+                <div class="activity-item">
+                  <div class="act-icon danger"><i class="fa-solid fa-fire"></i></div>
+                  <div class="act-body"><strong>PM vence hoy</strong> — Inspección de extintores Edificio Medicina<br><small class="text-muted">Mantenimiento Preventivo · hace 1h</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div class="charts-row">
+          <div class="dash-card chart-card">
+            <div class="card-header-custom">
+              <h3><i class="fa-solid fa-chart-pie"></i> OT por Tipo (Mes Actual)</h3>
+            </div>
+            <canvas id="chart-ot-type" height="200"></canvas>
+          </div>
+          <div class="dash-card chart-card" style="flex:2">
+            <div class="card-header-custom">
+              <h3><i class="fa-solid fa-chart-line"></i> Tendencia de OT — Últimos 12 Meses</h3>
+            </div>
+            <canvas id="chart-ot-trend" height="200"></canvas>
+          </div>
+          <div class="dash-card chart-card">
+            <div class="card-header-custom">
+              <h3><i class="fa-solid fa-chart-bar"></i> Confiabilidad por Edificio</h3>
+            </div>
+            <canvas id="chart-reliability" height="200"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: DIGITAL TWIN ========== -->
+      <section id="section-digital-twin" class="content-section">
+        <div class="dt-layout">
+          <!-- Equipment List Panel -->
+          <div class="dt-sidebar">
+            <div class="dt-sidebar-header">
+              <h4><i class="fa-solid fa-list"></i> Equipos Críticos</h4>
+              <div class="dt-filter">
+                <button class="dt-filter-btn active" data-filter="all">Todos</button>
+                <button class="dt-filter-btn" data-filter="ok">OK</button>
+                <button class="dt-filter-btn" data-filter="warning">Alerta</button>
+                <button class="dt-filter-btn" data-filter="critical">Crítico</button>
+              </div>
+            </div>
+            <div class="equipment-list" id="equipmentList">
+              <div class="eq-item" data-eq="chiller1" onclick="selectEquipment('chiller1')">
+                <div class="eq-status-dot" style="background:#10b981"></div>
+                <div class="eq-info">
+                  <span class="eq-name">Chiller 1 — HVAC Central</span>
+                  <span class="eq-meta">Piso B1 · 18.2°C · 45A</span>
+                </div>
+                <div class="eq-trend trend-ok">▲</div>
+              </div>
+              <div class="eq-item" data-eq="chiller2" onclick="selectEquipment('chiller2')">
+                <div class="eq-status-dot" style="background:#f59e0b"></div>
+                <div class="eq-info">
+                  <span class="eq-name">Chiller 2 — HVAC Central</span>
+                  <span class="eq-meta">Piso B1 · 28.4°C · 52A ⚠</span>
+                </div>
+                <div class="eq-trend trend-warn">▲</div>
+              </div>
+              <div class="eq-item" data-eq="server1" onclick="selectEquipment('server1')">
+                <div class="eq-status-dot" style="background:#10b981"></div>
+                <div class="eq-info">
+                  <span class="eq-name">Servidor Rack 01 — Data Center</span>
+                  <span class="eq-meta">Piso 2 · 32.1°C · 12A</span>
+                </div>
+                <div class="eq-trend trend-ok">►</div>
+              </div>
+              <div class="eq-item" data-eq="generator" onclick="selectEquipment('generator')">
+                <div class="eq-status-dot" style="background:#ef4444 pulse-crit"></div>
+                <div class="eq-info">
+                  <span class="eq-name">Generador Eléctrico Principal</span>
+                  <span class="eq-meta">Ext. Norte · 85°C 🔴 CRÍTICO</span>
+                </div>
+                <div class="eq-trend trend-crit">▲▲</div>
+              </div>
+              <div class="eq-item" data-eq="elevator1" onclick="selectEquipment('elevator1')">
+                <div class="eq-status-dot" style="background:#10b981"></div>
+                <div class="eq-info">
+                  <span class="eq-name">Elevador Torre A</span>
+                  <span class="eq-meta">Piso 1-6 · 0.3mm/s · 22A</span>
+                </div>
+                <div class="eq-trend trend-ok">►</div>
+              </div>
+              <div class="eq-item" data-eq="hvac3" onclick="selectEquipment('hvac3')">
+                <div class="eq-status-dot" style="background:#f59e0b"></div>
+                <div class="eq-info">
+                  <span class="eq-name">UMA-3 Facultad Medicina</span>
+                  <span class="eq-meta">Piso 3 · 24.8°C · 38A ⚠</span>
+                </div>
+                <div class="eq-trend trend-warn">▲</div>
+              </div>
+              <div class="eq-item" data-eq="pump1" onclick="selectEquipment('pump1')">
+                <div class="eq-status-dot" style="background:#10b981"></div>
+                <div class="eq-info">
+                  <span class="eq-name">Bomba Hidráulica BH-01</span>
+                  <span class="eq-meta">Sótano · 0.2 bar · 8A</span>
+                </div>
+                <div class="eq-trend trend-ok">►</div>
+              </div>
+            </div>
+
+            <!-- Scenario Simulation -->
+            <div class="dt-scenario">
+              <h5><i class="fa-solid fa-flask"></i> Simulación ¿Qué pasa si...?</h5>
+              <button class="btn-scenario" onclick="simulateScenario('chiller1_fail')">
+                <i class="fa-solid fa-plug-circle-xmark"></i> Falla Chiller 1
+              </button>
+              <button class="btn-scenario" onclick="simulateScenario('power_outage')">
+                <i class="fa-solid fa-bolt-slash"></i> Corte Eléctrico
+              </button>
+              <button class="btn-scenario" onclick="simulateScenario('pipe_burst')">
+                <i class="fa-solid fa-droplet-slash"></i> Rotura de Tubería
+              </button>
+              <button class="btn-scenario btn-reset" onclick="resetScenario()">
+                <i class="fa-solid fa-rotate-left"></i> Restablecer
+              </button>
+            </div>
+          </div>
+
+          <!-- 3D Canvas -->
+          <div class="dt-canvas-area">
+            <div class="dt-canvas-header">
+              <div class="dt-controls">
+                <button class="dt-ctrl-btn active" onclick="setView('perspective',this)"><i class="fa-solid fa-cube"></i> 3D</button>
+                <button class="dt-ctrl-btn" onclick="setView('top',this)"><i class="fa-solid fa-arrow-down"></i> Planta</button>
+                <button class="dt-ctrl-btn" onclick="setView('front',this)"><i class="fa-solid fa-arrow-right"></i> Frente</button>
+                <button class="dt-ctrl-btn" onclick="toggleXray()"><i class="fa-solid fa-x-ray"></i> Rayos X</button>
+                <button class="dt-ctrl-btn" onclick="toggleWireframe()"><i class="fa-solid fa-vector-square"></i> Wireframe</button>
+              </div>
+              <div class="dt-status-bar">
+                <span class="live-dot"></span> Digital Twin Activo
+                <span class="ms-3 text-muted" id="dt-fps">60 FPS</span>
+                <span class="ms-3 text-muted" id="dt-objects">24 objetos</span>
+              </div>
+            </div>
+            <canvas id="dt-canvas"></canvas>
+            <div class="dt-canvas-overlay" id="dtOverlay">
+              <div class="dt-hint">
+                <i class="fa-solid fa-hand-pointer"></i>
+                Haz clic en cualquier equipo para ver datos en tiempo real
+              </div>
+            </div>
+            <!-- Scenario Alert -->
+            <div class="scenario-alert" id="scenarioAlert" style="display:none;">
+              <div class="scenario-alert-content">
+                <i class="fa-solid fa-triangle-exclamation fa-bounce"></i>
+                <span id="scenarioAlertText">Simulación activa</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Equipment Detail Panel -->
+          <div class="dt-detail-panel" id="dtDetailPanel" style="display:none;">
+            <div class="dt-detail-header">
+              <div>
+                <h4 id="dt-eq-name">Equipo</h4>
+                <span class="dt-eq-id" id="dt-eq-id">ID: ---</span>
+              </div>
+              <button class="btn-icon" onclick="closeDetailPanel()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="dt-status-badge" id="dt-status-badge">
+              <span class="status-indicator ok"></span> Operativo
+            </div>
+
+            <!-- Live Metrics -->
+            <div class="dt-metrics">
+              <div class="dt-metric">
+                <div class="metric-icon temp"><i class="fa-solid fa-thermometer-half"></i></div>
+                <div class="metric-data">
+                  <div class="metric-value" id="dt-temp">--°C</div>
+                  <div class="metric-label">Temperatura</div>
+                </div>
+                <canvas id="sparkline-temp" width="60" height="30"></canvas>
+              </div>
+              <div class="dt-metric">
+                <div class="metric-icon vibr"><i class="fa-solid fa-wave-square"></i></div>
+                <div class="metric-data">
+                  <div class="metric-value" id="dt-vibr">-- mm/s</div>
+                  <div class="metric-label">Vibración</div>
+                </div>
+                <canvas id="sparkline-vibr" width="60" height="30"></canvas>
+              </div>
+              <div class="dt-metric">
+                <div class="metric-icon amp"><i class="fa-solid fa-bolt"></i></div>
+                <div class="metric-data">
+                  <div class="metric-value" id="dt-amp">-- A</div>
+                  <div class="metric-label">Amperaje</div>
+                </div>
+                <canvas id="sparkline-amp" width="60" height="30"></canvas>
+              </div>
+              <div class="dt-metric">
+                <div class="metric-icon press"><i class="fa-solid fa-gauge"></i></div>
+                <div class="metric-data">
+                  <div class="metric-value" id="dt-press">-- bar</div>
+                  <div class="metric-label">Presión</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Degradation Timeline -->
+            <div class="dt-degradation">
+              <h6><i class="fa-solid fa-timeline"></i> Degradación Predictiva</h6>
+              <canvas id="degradation-chart" height="100"></canvas>
+              <div class="degradation-alert" id="degradationAlert">
+                <i class="fa-solid fa-calendar-xmark"></i>
+                Intervención requerida en <strong id="days-to-fail">15 días</strong>
+              </div>
+            </div>
+
+            <!-- OT History -->
+            <div class="dt-ot-history">
+              <h6><i class="fa-solid fa-clock-rotate-left"></i> Historial Reciente</h6>
+              <div class="ot-mini-list" id="dt-ot-list">
+                <div class="ot-mini"><span class="ot-mini-status ok"></span> OT-2801 · Cambio de filtro · 15/Mar</div>
+                <div class="ot-mini"><span class="ot-mini-status warn"></span> OT-2744 · Falla sensor temp · 28/Feb</div>
+                <div class="ot-mini"><span class="ot-mini-status ok"></span> OT-2690 · PM mensual · 10/Feb</div>
+              </div>
+            </div>
+
+            <button class="btn-emergency-ot" onclick="createEmergencyOT('current','current')">
+              <i class="fa-solid fa-triangle-exclamation"></i> Crear OT de Emergencia
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: ASSETS ========== -->
+      <section id="section-assets" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action" onclick="showModal('newAssetModal')"><i class="fa-solid fa-plus"></i> Nuevo Activo</button>
+            <button class="btn-secondary-action"><i class="fa-solid fa-qrcode"></i> Escanear QR</button>
+            <button class="btn-secondary-action"><i class="fa-solid fa-file-import"></i> Importar</button>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" class="search-input" placeholder="Buscar activo, serial, modelo..." id="assetSearch" oninput="filterAssets(this.value)"/>
+            <select class="select-filter" onchange="filterAssetType(this.value)">
+              <option value="">Todos los tipos</option>
+              <option>HVAC</option>
+              <option>Equipos de Cómputo</option>
+              <option>Vehículos</option>
+              <option>Laboratorio</option>
+              <option>Edificios</option>
+              <option>Mobiliario</option>
+            </select>
+          </div>
+        </div>
+        <div class="assets-layout">
+          <!-- Asset Tree -->
+          <div class="asset-tree-panel">
+            <div class="tree-header">
+              <h5><i class="fa-solid fa-sitemap"></i> Jerarquía de Activos</h5>
+              <div class="tree-actions">
+                <button class="btn-icon-sm" onclick="expandAllTree()" title="Expandir todo"><i class="fa-solid fa-expand"></i></button>
+                <button class="btn-icon-sm" onclick="collapseAllTree()" title="Colapsar todo"><i class="fa-solid fa-compress"></i></button>
+              </div>
+            </div>
+            <div class="asset-tree" id="assetTree">
+              <!-- Tree generated by JS -->
+            </div>
+          </div>
+          <!-- Asset Detail -->
+          <div class="asset-detail-panel" id="assetDetail">
+            <div class="asset-detail-placeholder" id="assetPlaceholder">
+              <i class="fa-solid fa-hand-pointer fa-3x text-muted"></i>
+              <p class="text-muted mt-3">Selecciona un activo del árbol para ver sus detalles</p>
+            </div>
+            <div class="asset-detail-content" id="assetContent" style="display:none;">
+              <div class="asset-detail-header">
+                <div class="asset-detail-icon" id="assetIcon"><i class="fa-solid fa-cog"></i></div>
+                <div>
+                  <h4 id="assetName">-</h4>
+                  <div class="asset-codes">
+                    <span class="badge bg-primary" id="assetCode">-</span>
+                    <span class="badge bg-secondary" id="assetType">-</span>
+                    <span class="badge" id="assetStatus">-</span>
+                  </div>
+                </div>
+              </div>
+              <ul class="nav nav-tabs mt-3" id="assetTabs">
+                <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-specs">Especificaciones</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-lifecycle">Ciclo de Vida</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-ot">OT Historial</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-docs">Documentos</a></li>
+              </ul>
+              <div class="tab-content mt-3" id="assetTabContent">
+                <div class="tab-pane fade show active" id="tab-specs">
+                  <div class="specs-grid" id="specsGrid"></div>
+                </div>
+                <div class="tab-pane fade" id="tab-lifecycle">
+                  <div class="lifecycle-timeline" id="lifecycleTimeline"></div>
+                </div>
+                <div class="tab-pane fade" id="tab-ot">
+                  <div class="ot-history-list" id="assetOtHistory"></div>
+                </div>
+                <div class="tab-pane fade" id="tab-docs">
+                  <div class="docs-list" id="assetDocs">
+                    <div class="doc-item"><i class="fa-solid fa-file-pdf text-danger"></i> Manual del Fabricante.pdf <button class="btn-sm-action ms-2">Abrir</button></div>
+                    <div class="doc-item"><i class="fa-solid fa-file-pdf text-danger"></i> Certificado de Garantía.pdf <button class="btn-sm-action ms-2">Abrir</button></div>
+                    <div class="doc-item"><i class="fa-solid fa-image text-primary"></i> Plano de Instalación.jpg <button class="btn-sm-action ms-2">Ver</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: WORK ORDERS ========== -->
+      <section id="section-workorders" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action" onclick="showModal('newOTModal')"><i class="fa-solid fa-plus"></i> Nueva OT / SRS</button>
+            <button class="btn-secondary-action" onclick="showOTView('list')" id="btn-view-list"><i class="fa-solid fa-list"></i> Lista</button>
+            <button class="btn-secondary-action" onclick="showOTView('kanban')" id="btn-view-kanban"><i class="fa-solid fa-columns"></i> Kanban</button>
+          </div>
+          <div class="toolbar-right">
+            <select class="select-filter" onchange="filterOTType(this.value)">
+              <option value="">Todos los tipos</option>
+              <option>Correctiva</option>
+              <option>Preventiva</option>
+              <option>Emergente</option>
+              <option>Correctiva Menor</option>
+            </select>
+            <select class="select-filter" onchange="filterOTPriority(this.value)">
+              <option value="">Todas las prioridades</option>
+              <option>Crítica</option>
+              <option>Alta</option>
+              <option>Media</option>
+              <option>Baja</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Buscar OT..." />
+          </div>
+        </div>
+
+        <!-- OT List View -->
+        <div id="ot-list-view">
+          <div class="table-card">
+            <table class="cmms-table" id="otTable">
+              <thead>
+                <tr>
+                  <th>OT #</th>
+                  <th>Tipo</th>
+                  <th>Descripción</th>
+                  <th>Activo</th>
+                  <th>Ubicación</th>
+                  <th>Prioridad</th>
+                  <th>Técnico</th>
+                  <th>Estado</th>
+                  <th>Fecha Límite</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="otTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- OT Kanban View -->
+        <div id="ot-kanban-view" style="display:none;">
+          <div class="kanban-board">
+            <div class="kanban-col">
+              <div class="kanban-col-header pending">
+                <i class="fa-solid fa-inbox"></i> Pendiente
+                <span class="kanban-count" id="k-count-pending">0</span>
+              </div>
+              <div class="kanban-cards" id="k-col-pending" ondrop="dropOT(event,'pending')" ondragover="event.preventDefault()"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-header progress">
+                <i class="fa-solid fa-gears"></i> En Progreso
+                <span class="kanban-count" id="k-count-progress">0</span>
+              </div>
+              <div class="kanban-cards" id="k-col-progress" ondrop="dropOT(event,'progress')" ondragover="event.preventDefault()"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-header completed">
+                <i class="fa-solid fa-circle-check"></i> Completada
+                <span class="kanban-count" id="k-count-completed">0</span>
+              </div>
+              <div class="kanban-cards" id="k-col-completed" ondrop="dropOT(event,'completed')" ondragover="event.preventDefault()"></div>
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-header closed">
+                <i class="fa-solid fa-lock"></i> Cerrada
+                <span class="kanban-count" id="k-count-closed">0</span>
+              </div>
+              <div class="kanban-cards" id="k-col-closed" ondrop="dropOT(event,'closed')" ondragover="event.preventDefault()"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: PREVENTIVE ========== -->
+      <section id="section-preventive" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action"><i class="fa-solid fa-plus"></i> Nuevo Plan PM</button>
+            <button class="btn-secondary-action" onclick="showPMView('calendar')"><i class="fa-solid fa-calendar"></i> Calendario</button>
+            <button class="btn-secondary-action" onclick="showPMView('routes')"><i class="fa-solid fa-route"></i> Rutas</button>
+            <button class="btn-secondary-action" onclick="showPMView('list')"><i class="fa-solid fa-list"></i> Lista</button>
+          </div>
+          <div class="toolbar-right">
+            <div class="compliance-badge">
+              <i class="fa-solid fa-gauge-high"></i>
+              Cumplimiento PM: <strong id="pm-compliance">87%</strong>
+            </div>
+          </div>
+        </div>
+        <div id="pm-calendar-view">
+          <div class="pm-layout">
+            <div class="pm-calendar-area">
+              <div class="pm-cal-nav">
+                <button class="btn-icon" onclick="pmNavMonth(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <h4 id="pm-month-label">Abril 2026</h4>
+                <button class="btn-icon" onclick="pmNavMonth(1)"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div class="pm-calendar" id="pmCalendar"><!-- JS generated --></div>
+              <div class="pm-legend">
+                <span><span class="pm-dot preventive"></span> Preventivo</span>
+                <span><span class="pm-dot inspection"></span> Inspección</span>
+                <span><span class="pm-dot exam-block"></span> Período Exámenes</span>
+                <span><span class="pm-dot holiday"></span> Feriado/Vacaciones</span>
+              </div>
+            </div>
+            <div class="pm-sidebar-info">
+              <h5>Próximas Actividades</h5>
+              <div class="pm-upcoming" id="pmUpcoming"><!-- JS --></div>
+              <h5 class="mt-3">Alerta Calendario Académico</h5>
+              <div class="pm-academic-alert">
+                <i class="fa-solid fa-graduation-cap text-warning"></i>
+                <p><strong>Semana de Exámenes Finales:</strong> 14–19 Abril 2026. El sistema bloqueará automáticamente los mantenimientos ruidosos (HVAC, taladro, obra civil) durante este período.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: INVENTORY ========== -->
+      <section id="section-inventory" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action"><i class="fa-solid fa-plus"></i> Nuevo Artículo</button>
+            <button class="btn-secondary-action"><i class="fa-solid fa-qrcode"></i> Inventario Físico</button>
+            <button class="btn-secondary-action"><i class="fa-solid fa-file-export"></i> Exportar</button>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" class="search-input" placeholder="Buscar repuesto, código..." />
+          </div>
+        </div>
+        <!-- Warehouse Tabs -->
+        <ul class="nav nav-pills warehouse-tabs mb-3">
+          <li class="nav-item"><a class="nav-link active" data-bs-toggle="pill" href="#wh-central"><i class="fa-solid fa-warehouse"></i> Almacén Central</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#wh-plomeria"><i class="fa-solid fa-wrench"></i> Plomería</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#wh-electrico"><i class="fa-solid fa-bolt"></i> Eléctrico</a></li>
+          <li class="nav-item"><a class="nav-link" data-bs-toggle="pill" href="#wh-informatica"><i class="fa-solid fa-server"></i> Informática</a></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="wh-central">
+            <div class="inventory-grid">
+              <div class="inv-stat-row">
+                <div class="inv-stat"><div class="inv-stat-val" style="color:#10b981">1,248</div><div class="inv-stat-lbl">Total artículos</div></div>
+                <div class="inv-stat"><div class="inv-stat-val" style="color:#ef4444">12</div><div class="inv-stat-lbl">Stock crítico</div></div>
+                <div class="inv-stat"><div class="inv-stat-val" style="color:#f59e0b">34</div><div class="inv-stat-lbl">Bajo mínimo</div></div>
+                <div class="inv-stat"><div class="inv-stat-val" style="color:#6366f1">$284,500</div><div class="inv-stat-lbl">Valor total</div></div>
+              </div>
+              <div class="low-stock-alert">
+                <div class="alert-header"><i class="fa-solid fa-triangle-exclamation"></i> Alertas de Stock</div>
+                <div class="low-stock-items" id="lowStockItems"><!-- JS --></div>
+              </div>
+              <table class="cmms-table">
+                <thead>
+                  <tr><th>Código</th><th>Descripción</th><th>Categoría</th><th>Existencia</th><th>Mínimo</th><th>Reservado</th><th>Disponible</th><th>Ubicación</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="inventoryTableBody"><!-- JS --></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="wh-plomeria"><div class="p-3 text-muted"><i class="fa-solid fa-hard-hat"></i> Almacén de Plomería — 284 artículos</div></div>
+          <div class="tab-pane fade" id="wh-electrico"><div class="p-3 text-muted"><i class="fa-solid fa-bolt"></i> Almacén Eléctrico — 521 artículos</div></div>
+          <div class="tab-pane fade" id="wh-informatica"><div class="p-3 text-muted"><i class="fa-solid fa-server"></i> Almacén Informática — 182 artículos</div></div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: PURCHASING ========== -->
+      <section id="section-purchasing" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action"><i class="fa-solid fa-plus"></i> Nueva Requisición</button>
+            <button class="btn-secondary-action"><i class="fa-solid fa-store"></i> Catálogo Proveedores</button>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" class="search-input" placeholder="Buscar PO, proveedor..." />
+          </div>
+        </div>
+        <!-- Purchasing Workflow Kanban -->
+        <div class="purchasing-workflow">
+          <h5 class="mb-3"><i class="fa-solid fa-arrows-spin"></i> Flujo de Aprobación</h5>
+          <div class="workflow-stages">
+            <div class="workflow-stage">
+              <div class="stage-header req">REQ — Requisición</div>
+              <div class="purchase-card"><div class="pc-title">REQ-0584</div><div class="pc-detail">Filtros HVAC x20 · $1,200</div><div class="pc-requester">Téc. Carlos M.</div></div>
+              <div class="purchase-card"><div class="pc-title">REQ-0585</div><div class="pc-detail">UPS APC 3000VA · $3,500</div><div class="pc-requester">Téc. Ana R.</div></div>
+            </div>
+            <div class="workflow-stage">
+              <div class="stage-header approve">Aprobación Jefatura</div>
+              <div class="purchase-card approved"><div class="pc-title">REQ-0581</div><div class="pc-detail">Repuesto Compresor · $8,400</div><div class="pc-requester">Aprobado: Ing. López</div></div>
+            </div>
+            <div class="workflow-stage">
+              <div class="stage-header po">PO — Orden de Compra</div>
+              <div class="purchase-card po"><div class="pc-title">PO-2024-0291</div><div class="pc-detail">Correas HVAC x10 · $450</div><div class="pc-requester">Proveedor: TecnoMant</div></div>
+              <div class="purchase-card po"><div class="pc-title">PO-2024-0290</div><div class="pc-detail">Cables AWG 12 · $880</div><div class="pc-requester">Proveedor: ElectroPro</div></div>
+            </div>
+            <div class="workflow-stage">
+              <div class="stage-header received">Recepción</div>
+              <div class="purchase-card received"><div class="pc-title">PO-2024-0288</div><div class="pc-detail">Aceite hidráulico · $320<br>✅ Recibido y verificado</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Vendors -->
+        <h5 class="mt-4 mb-3"><i class="fa-solid fa-handshake"></i> Catálogo de Proveedores</h5>
+        <div class="vendors-grid" id="vendorsGrid"><!-- JS --></div>
+      </section>
+
+      <!-- ========== SECTION: HR ========== -->
+      <section id="section-hr" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action"><i class="fa-solid fa-plus"></i> Nuevo Técnico</button>
+            <button class="btn-secondary-action"><i class="fa-solid fa-calendar"></i> Ver Turnos</button>
+          </div>
+        </div>
+        <div class="hr-layout">
+          <div class="staff-grid" id="staffGrid"><!-- JS --></div>
+        </div>
+        <h5 class="mt-4 mb-3"><i class="fa-solid fa-certificate"></i> Certificaciones y Vencimientos</h5>
+        <div class="cert-table">
+          <table class="cmms-table">
+            <thead><tr><th>Técnico</th><th>Certificación</th><th>Fecha Emisión</th><th>Vencimiento</th><th>Estado</th></tr></thead>
+            <tbody id="certTableBody"><!-- JS --></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: SELF-SERVICE ========== -->
+      <section id="section-selfservice" class="content-section">
+        <div class="selfservice-layout">
+          <div class="ss-left">
+            <div class="ss-welcome">
+              <h3><i class="fa-solid fa-headset"></i> Portal de Auto-Servicio</h3>
+              <p class="text-muted">Reporta fallas, consulta el estado de tus solicitudes y accede a la base de conocimiento.</p>
+            </div>
+            <div class="dash-card">
+              <h5>Reportar una Falla</h5>
+              <div class="ss-form">
+                <select class="form-select mb-2">
+                  <option>Selecciona tu edificio...</option>
+                  <option>Facultad de Ingeniería</option>
+                  <option>Facultad de Medicina</option>
+                  <option>Biblioteca Central</option>
+                  <option>Laboratorios</option>
+                </select>
+                <input type="text" class="form-control mb-2" placeholder="Número de aula / oficina" />
+                <textarea class="form-control mb-2" rows="3" placeholder="Describe el problema (ej. El proyector del aula 201 no enciende)..." id="ssReportText" oninput="ssAnalyzeText(this.value)"></textarea>
+                <div class="ss-ai-suggestion" id="ssAiSuggestion" style="display:none;">
+                  <i class="fa-solid fa-brain-circuit"></i>
+                  IA detectó: <strong id="ssAiCategory">-</strong> · Prioridad: <strong id="ssAiPriority">-</strong> · Asignado a: <strong id="ssAiDept">-</strong>
+                </div>
+                <button class="btn-primary-action w-100"><i class="fa-solid fa-paper-plane"></i> Enviar Solicitud</button>
+              </div>
+            </div>
+          </div>
+          <div class="ss-right">
+            <h5><i class="fa-solid fa-clock-rotate-left"></i> Mis Solicitudes</h5>
+            <div class="ss-requests" id="ssRequests"><!-- JS --></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: CONTRACTS ========== -->
+      <section id="section-contracts" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action"><i class="fa-solid fa-plus"></i> Nuevo Contrato</button>
+          </div>
+        </div>
+        <div class="contracts-layout">
+          <div class="sla-overview">
+            <h5><i class="fa-solid fa-handshake"></i> SLA en Tiempo Real</h5>
+            <div class="sla-cards" id="slaCards"><!-- JS --></div>
+          </div>
+          <div class="contracts-list">
+            <h5><i class="fa-solid fa-file-contract"></i> Contratos Vigentes</h5>
+            <table class="cmms-table">
+              <thead><tr><th>Contrato</th><th>Proveedor</th><th>Servicio</th><th>Inicio</th><th>Vencimiento</th><th>SLA</th><th>Cumplimiento</th><th>Estado</th></tr></thead>
+              <tbody id="contractsBody"><!-- JS --></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: BI & REPORTS ========== -->
+      <section id="section-bi" class="content-section">
+        <div class="bi-grid">
+          <div class="bi-header-row">
+            <h4>Business Intelligence &amp; Analítica Avanzada</h4>
+            <div class="bi-range-picker">
+              <button class="bi-range-btn active">7D</button>
+              <button class="bi-range-btn">30D</button>
+              <button class="bi-range-btn">90D</button>
+              <button class="bi-range-btn">1A</button>
+            </div>
+          </div>
+          <!-- KPI Row -->
+          <div class="bi-kpi-row">
+            <div class="bi-kpi"><div class="bi-kpi-val" style="color:#10b981">142h</div><div class="bi-kpi-lbl">MTBF Promedio</div><div class="bi-kpi-sub">↑ 12h vs mes anterior</div></div>
+            <div class="bi-kpi"><div class="bi-kpi-val" style="color:#6366f1">4.2h</div><div class="bi-kpi-lbl">MTTR Promedio</div><div class="bi-kpi-sub">↓ 0.5h vs mes anterior</div></div>
+            <div class="bi-kpi"><div class="bi-kpi-val" style="color:#f59e0b">87%</div><div class="bi-kpi-lbl">Cumplimiento PM</div><div class="bi-kpi-sub">Meta: 95%</div></div>
+            <div class="bi-kpi"><div class="bi-kpi-val" style="color:#ef4444">247</div><div class="bi-kpi-lbl">Backlog OT</div><div class="bi-kpi-sub">↑ 15 esta semana</div></div>
+            <div class="bi-kpi"><div class="bi-kpi-val" style="color:#06b6d4">93.2%</div><div class="bi-kpi-lbl">Disponibilidad Equipos</div><div class="bi-kpi-sub">↑ 1.2% vs meta</div></div>
+          </div>
+          <!-- Charts -->
+          <div class="bi-charts-grid">
+            <div class="dash-card"><div class="card-header-custom"><h3><i class="fa-solid fa-chart-bar"></i> MTBF por Categoría</h3></div><canvas id="bi-mtbf" height="220"></canvas></div>
+            <div class="dash-card"><div class="card-header-custom"><h3><i class="fa-solid fa-fire-flame-curved"></i> Heatmap de Fallas por Zona</h3></div><div id="bi-heatmap" class="bi-heatmap"></div></div>
+            <div class="dash-card"><div class="card-header-custom"><h3><i class="fa-solid fa-chart-line"></i> Costos de Mantenimiento vs Presupuesto</h3></div><canvas id="bi-costs" height="220"></canvas></div>
+            <div class="dash-card"><div class="card-header-custom"><h3><i class="fa-solid fa-circle-nodes"></i> Análisis RCA — Top Causas Raíz</h3></div><canvas id="bi-rca" height="220"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: AI / ML ========== -->
+      <section id="section-ai" class="content-section">
+        <div class="ai-layout">
+          <div class="ai-module">
+            <div class="ai-module-header"><i class="fa-solid fa-comments"></i> Clasificación Inteligente NLP</div>
+            <div class="ai-nlp-demo">
+              <label>Escribe una solicitud en lenguaje natural:</label>
+              <textarea class="form-control" id="nlpInput" rows="3" placeholder="Ej: El aula 201 está haciendo un ruido horrible y hace mucho calor..." oninput="runNLP(this.value)"></textarea>
+              <div class="ai-scan-bar" id="aiScanBar" style="display:none;">
+                <div class="scan-progress"></div>
+                <span>Analizando con IA...</span>
+              </div>
+              <div class="nlp-result" id="nlpResult" style="display:none;">
+                <div class="nlp-tag"><span class="nlp-label">Ubicación</span><span id="nlp-location" class="nlp-value">-</span></div>
+                <div class="nlp-tag"><span class="nlp-label">Categoría</span><span id="nlp-category" class="nlp-value">-</span></div>
+                <div class="nlp-tag"><span class="nlp-label">Prioridad</span><span id="nlp-priority" class="nlp-value">-</span></div>
+                <div class="nlp-tag"><span class="nlp-label">Técnico sugerido</span><span id="nlp-tech" class="nlp-value">-</span></div>
+                <button class="btn-primary-action mt-2" onclick="showModal('newOTModal')"><i class="fa-solid fa-plus"></i> Crear OT con estos datos</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-module">
+            <div class="ai-module-header"><i class="fa-solid fa-chart-line"></i> Predicción de Fallas (ML)</div>
+            <canvas id="ai-prediction-chart" height="200"></canvas>
+            <div class="ai-predictions-list" id="aiPredictionList"><!-- JS --></div>
+          </div>
+
+          <div class="ai-module">
+            <div class="ai-module-header"><i class="fa-solid fa-camera"></i> Reconocimiento de Imagen (Demo)</div>
+            <div class="img-recognition-demo">
+              <div class="img-drop-zone" onclick="simulateImageScan()">
+                <i class="fa-solid fa-camera fa-3x text-muted"></i>
+                <p class="text-muted">Haz clic para simular escaneo de repuesto</p>
+              </div>
+              <div class="img-scan-result" id="imgScanResult" style="display:none;">
+                <div class="img-result-inner">
+                  <div class="img-result-icon"><i class="fa-solid fa-cog"></i></div>
+                  <div>
+                    <h6>Pieza identificada: <strong>Correa en V tipo A-68</strong></h6>
+                    <p class="text-muted mb-1">Confianza: 94.3% · Código: COR-V-A68</p>
+                    <p class="text-muted mb-0">Stock disponible: <strong class="text-success">8 unidades</strong> — Almacén Central, Estante B-12</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: AR ========== -->
+      <section id="section-ar" class="content-section">
+        <div class="ar-layout">
+          <div class="ar-module">
+            <div class="ar-module-header">
+              <i class="fa-solid fa-glasses"></i> Vista AR — "Ver a través de Paredes"
+              <span class="badge bg-warning">Demo Interactivo</span>
+            </div>
+            <div class="ar-viewport" id="arViewport">
+              <div class="ar-wall-view">
+                <div class="ar-room-bg"></div>
+                <!-- AR Overlays -->
+                <div class="ar-overlay pipe water-pipe" style="left:15%;top:20%;width:60%;height:12px;" title="Tubería de agua fría ø50mm">
+                  <div class="ar-pipe-label">💧 Agua Fría ø50mm</div>
+                </div>
+                <div class="ar-overlay pipe gas-pipe" style="left:30%;top:45%;width:40%;height:12px;" title="Tubería de gas">
+                  <div class="ar-pipe-label">🔥 Gas Natural ø20mm</div>
+                </div>
+                <div class="ar-overlay cable electric" style="left:10%;top:65%;width:70%;height:8px;" title="Cable eléctrico 220V">
+                  <div class="ar-pipe-label">⚡ Cable 220V</div>
+                </div>
+                <div class="ar-overlay duct hvac-duct" style="left:20%;top:75%;width:55%;height:20px;" title="Ducto HVAC">
+                  <div class="ar-pipe-label">❄ Ducto HVAC 400x200mm</div>
+                </div>
+                <div class="ar-hotspot" style="left:72%;top:35%;" onclick="showARHotspot('valvula1')">
+                  <div class="hotspot-dot"></div>
+                  <div class="hotspot-label">Válvula V-12</div>
+                </div>
+                <div class="ar-hotspot" style="left:28%;top:55%;" onclick="showARHotspot('toma1')">
+                  <div class="hotspot-dot danger"></div>
+                  <div class="hotspot-label">Toma eléctrica</div>
+                </div>
+                <div class="ar-crosshair"></div>
+              </div>
+              <div class="ar-hud">
+                <div class="ar-hud-item"><i class="fa-solid fa-location-dot"></i> Edificio Ingeniería · Piso 2 · Eje D-12</div>
+                <div class="ar-hud-item"><i class="fa-solid fa-cube"></i> BIM Rev. 2024.3</div>
+                <div class="ar-hud-item live"><i class="fa-solid fa-circle"></i> AR Activo</div>
+              </div>
+            </div>
+          </div>
+          <div class="ar-module">
+            <div class="ar-module-header">
+              <i class="fa-solid fa-video"></i> Asistencia Remota — See-What-I-See
+            </div>
+            <div class="remote-assist-demo">
+              <div class="ra-video-area">
+                <div class="ra-video-feed">
+                  <div class="ra-video-placeholder">
+                    <i class="fa-solid fa-video fa-3x"></i>
+                    <p>Video en vivo del técnico en campo</p>
+                    <div class="ra-annotations" id="raAnnotations">
+                      <div class="ra-arrow" style="left:60%;top:35%;">→</div>
+                      <div class="ra-circle" style="left:55%;top:30%;width:80px;height:80px;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ra-controls">
+                <div class="ra-info">
+                  <strong>Técnico:</strong> Pedro Gómez · Campo<br>
+                  <strong>Experto:</strong> Ing. Martínez · Oficina Central<br>
+                  <strong>OT:</strong> OT-2845 — Falla elevador Torre A
+                </div>
+                <div class="ra-toolbox">
+                  <button class="ra-tool active"><i class="fa-solid fa-arrow-pointer"></i></button>
+                  <button class="ra-tool"><i class="fa-solid fa-pencil"></i></button>
+                  <button class="ra-tool"><i class="fa-solid fa-circle-o"></i></button>
+                  <button class="ra-tool danger"><i class="fa-solid fa-sos"></i> SOS</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: GANTT ========== -->
+      <section id="section-gantt" class="content-section">
+        <div class="section-toolbar">
+          <div class="toolbar-left">
+            <button class="btn-primary-action"><i class="fa-solid fa-plus"></i> Nueva Tarea</button>
+            <button class="btn-secondary-action" onclick="ganttZoom('week')"><i class="fa-solid fa-calendar-week"></i> Semana</button>
+            <button class="btn-secondary-action" onclick="ganttZoom('month')"><i class="fa-solid fa-calendar"></i> Mes</button>
+            <button class="btn-secondary-action" onclick="autoLevel()"><i class="fa-solid fa-wand-magic-sparkles"></i> Nivelar Recursos</button>
+          </div>
+          <div class="toolbar-right">
+            <div class="overassign-alert" id="overassignAlert" style="display:none;">
+              <i class="fa-solid fa-triangle-exclamation"></i> Sobre-asignación detectada — <a href="#" onclick="autoLevel()">Nivelar</a>
+            </div>
+          </div>
+        </div>
+        <div class="gantt-container">
+          <div class="gantt-resource-col" id="ganttResources"></div>
+          <div class="gantt-chart-area" id="ganttArea">
+            <div class="gantt-header" id="ganttHeader"></div>
+            <div class="gantt-body" id="ganttBody"></div>
+          </div>
+        </div>
+        <div class="gantt-legend">
+          <span><span class="gantt-dot preventive"></span> Preventivo</span>
+          <span><span class="gantt-dot corrective"></span> Correctivo</span>
+          <span><span class="gantt-dot emergency"></span> Emergente</span>
+          <span><span class="gantt-dot exam-block"></span> Bloqueo Exámenes</span>
+          <span><span class="gantt-dot overassign"></span> Sobre-asignación</span>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: SUSTAINABILITY ========== -->
+      <section id="section-sustainability" class="content-section">
+        <div class="sustain-grid">
+          <div class="sustain-kpi-row">
+            <div class="sustain-kpi green">
+              <div class="sk-icon"><i class="fa-solid fa-bolt"></i></div>
+              <div class="sk-data"><div class="sk-val">284,500 kWh</div><div class="sk-lbl">Consumo Eléctrico (mes)</div><div class="sk-trend">↓ 12% vs anterior</div></div>
+            </div>
+            <div class="sustain-kpi blue">
+              <div class="sk-icon"><i class="fa-solid fa-droplet"></i></div>
+              <div class="sk-data"><div class="sk-val">18,200 m³</div><div class="sk-lbl">Consumo Agua (mes)</div><div class="sk-trend">↓ 5% vs anterior</div></div>
+            </div>
+            <div class="sustain-kpi orange">
+              <div class="sk-icon"><i class="fa-solid fa-cloud"></i></div>
+              <div class="sk-data"><div class="sk-val">142 tCO₂e</div><div class="sk-lbl">Huella de Carbono (mes)</div><div class="sk-trend">↓ 8% vs anterior</div></div>
+            </div>
+            <div class="sustain-kpi red">
+              <div class="sk-icon"><i class="fa-solid fa-biohazard"></i></div>
+              <div class="sk-data"><div class="sk-val">2.4 ton</div><div class="sk-lbl">Residuos Peligrosos (mes)</div><div class="sk-trend">↑ 0.2 ton vs anterior</div></div>
+            </div>
+          </div>
+          <div class="sustain-charts">
+            <div class="dash-card"><div class="card-header-custom"><h3><i class="fa-solid fa-bolt"></i> Energía vs Mantenimiento</h3></div><canvas id="sustain-energy" height="200"></canvas></div>
+            <div class="dash-card"><div class="card-header-custom"><h3><i class="fa-solid fa-cloud"></i> Huella de Carbono por Edificio</h3></div><canvas id="sustain-carbon" height="200"></canvas></div>
+          </div>
+          <div class="sustain-waste">
+            <h5><i class="fa-solid fa-trash-can"></i> Gestión de Residuos Peligrosos — Laboratorios</h5>
+            <table class="cmms-table">
+              <thead><tr><th>Manifiesto</th><th>Tipo de Residuo</th><th>Cantidad</th><th>Lab. Origen</th><th>Gestor</th><th>Fecha Retiro</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>MAN-2024-042</td><td><span class="badge bg-danger">Químico</span> Ácido Sulfúrico</td><td>5 L</td><td>Lab. Química 3</td><td>EcoManejo S.A.</td><td>2024-04-10</td><td><span class="badge bg-success">Retirado</span></td></tr>
+                <tr><td>MAN-2024-043</td><td><span class="badge bg-warning text-dark">Biológico</span> Cultivos bacterianos</td><td>2 kg</td><td>Lab. Microbiología</td><td>BioResiduos</td><td>2024-04-15</td><td><span class="badge bg-primary">Programado</span></td></tr>
+                <tr><td>MAN-2024-044</td><td><span class="badge bg-info">RAEE</span> Equipos eléctricos</td><td>120 kg</td><td>Informática</td><td>TechRecycle</td><td>2024-04-20</td><td><span class="badge bg-secondary">Pendiente</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION: COMPLIANCE ========== -->
+      <section id="section-compliance" class="content-section">
+        <div class="compliance-grid">
+          <div class="compliance-overview">
+            <h5><i class="fa-solid fa-shield-check"></i> Matriz de Cumplimiento</h5>
+            <div class="compliance-score">
+              <div class="score-ring">
+                <canvas id="compliance-donut" width="120" height="120"></canvas>
+                <div class="score-center"><span id="compliance-percent">94%</span></div>
+              </div>
+              <div class="score-breakdown">
+                <div class="score-item"><span class="score-dot ok"></span> Cumple: <strong>156</strong> requisitos</div>
+                <div class="score-item"><span class="score-dot warn"></span> Parcial: <strong>8</strong> requisitos</div>
+                <div class="score-item"><span class="score-dot fail"></span> No cumple: <strong>2</strong> requisitos</div>
+              </div>
+            </div>
+          </div>
+          <div class="compliance-matrix">
+            <table class="cmms-table">
+              <thead><tr><th>Normativa</th><th>Área</th><th>Req.</th><th>Cumplidos</th><th>% Cumpl.</th><th>Próx. Auditoría</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td><i class="fa-solid fa-fire-extinguisher text-danger"></i> NFPA 10</td><td>Extintores</td><td>42</td><td>42</td><td><div class="progress-mini"><div style="width:100%;background:#10b981"></div></div> 100%</td><td>2024-06-01</td><td><span class="badge bg-success">Cumple</span></td></tr>
+                <tr><td><i class="fa-solid fa-bolt text-warning"></i> NOM-001-SEDE</td><td>Instalaciones Eléctricas</td><td>38</td><td>36</td><td><div class="progress-mini"><div style="width:94%;background:#f59e0b"></div></div> 94%</td><td>2024-05-15</td><td><span class="badge bg-warning text-dark">Parcial</span></td></tr>
+                <tr><td><i class="fa-solid fa-leaf text-success"></i> ISO 50001</td><td>Gestión Energética</td><td>55</td><td>52</td><td><div class="progress-mini"><div style="width:94%;background:#10b981"></div></div> 94%</td><td>2024-07-20</td><td><span class="badge bg-success">Cumple</span></td></tr>
+                <tr><td><i class="fa-solid fa-wheelchair text-info"></i> CONAPRED</td><td>Accesibilidad</td><td>28</td><td>22</td><td><div class="progress-mini"><div style="width:78%;background:#ef4444"></div></div> 78%</td><td>2024-04-30</td><td><span class="badge bg-danger">No Cumple</span></td></tr>
+                <tr><td><i class="fa-solid fa-virus text-purple"></i> ISO 45001</td><td>SST</td><td>61</td><td>59</td><td><div class="progress-mini"><div style="width:96%;background:#10b981"></div></div> 96%</td><td>2024-08-01</td><td><span class="badge bg-success">Cumple</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /sections-container -->
+  </div><!-- /main-content -->
+</div><!-- /app -->
+
+<!-- ============ MODALS ============ -->
+
+<!-- New OT Modal -->
+<div class="modal fade" id="newOTModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content cmms-modal">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-wrench"></i> Nueva Orden de Trabajo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="ot-form-grid">
+          <div class="ot-form-left">
+            <!-- AI Description -->
+            <div class="mb-3">
+              <label class="form-label">Descripción del Problema <span class="ai-hint"><i class="fa-solid fa-brain-circuit"></i> Asistida por IA</span></label>
+              <textarea class="form-control" id="otDescription" rows="4"
+                placeholder="Escribe aquí, la IA detectará el problema... (ej: El aula 201 hace ruido y mucho calor)"
+                oninput="analyzeOTDescription(this.value)"></textarea>
+            </div>
+            <!-- AI Scan Result -->
+            <div class="ot-ai-result" id="otAiResult" style="display:none;">
+              <div class="ot-ai-result-header"><i class="fa-solid fa-brain-circuit fa-spin"></i> Análisis IA completado</div>
+              <div class="ot-ai-tags">
+                <div class="ot-ai-tag"><label>Categoría</label><span id="ot-ai-cat">-</span></div>
+                <div class="ot-ai-tag"><label>Prioridad</label><span id="ot-ai-pri">-</span></div>
+                <div class="ot-ai-tag"><label>Departamento</label><span id="ot-ai-dept">-</span></div>
+                <div class="ot-ai-tag"><label>Tipo OT</label><span id="ot-ai-type">-</span></div>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Tipo de OT</label>
+                <select class="form-select" id="otType">
+                  <option>Correctiva</option>
+                  <option>Preventiva</option>
+                  <option>Emergente</option>
+                  <option>Correctiva Menor</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Prioridad</label>
+                <select class="form-select" id="otPriority">
+                  <option>Baja</option>
+                  <option>Media</option>
+                  <option selected>Alta</option>
+                  <option>Crítica</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Técnico Asignado</label>
+                <select class="form-select" id="otTech">
+                  <option>Carlos Mendez — Mecánico</option>
+                  <option>Ana Rodríguez — Electricista</option>
+                  <option>Pedro Gómez — HVAC</option>
+                  <option>Luis García — Plomero</option>
+                  <option>María López — Técnico Biomédico</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Fecha Límite</label>
+                <input type="date" class="form-control" id="otDueDate" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Activo / Equipo</label>
+                <input type="text" class="form-control" placeholder="Buscar activo..." id="otAsset" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Ubicación</label>
+                <input type="text" class="form-control" id="otLocation" placeholder="Edificio / Piso / Área" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Materiales Requeridos</label>
+                <input type="text" class="form-control" placeholder="Buscar y agregar materiales del almacén..." />
+              </div>
+            </div>
+          </div>
+          <div class="ot-form-right">
+            <h6><i class="fa-solid fa-diagram-gantt"></i> Vista en Gantt</h6>
+            <div class="ot-mini-gantt" id="otMiniGantt"><!-- JS Gantt --></div>
+            <h6 class="mt-3"><i class="fa-solid fa-list-check"></i> Checklist de Tareas</h6>
+            <div class="ot-checklist">
+              <div class="check-item"><input type="checkbox" /> <span>1. Verificar estado del equipo</span></div>
+              <div class="check-item"><input type="checkbox" /> <span>2. Revisar parámetros operativos</span></div>
+              <div class="check-item"><input type="checkbox" /> <span>3. Aplicar correctivo</span></div>
+              <div class="check-item"><input type="checkbox" /> <span>4. Prueba de funcionamiento</span></div>
+              <div class="check-item"><input type="checkbox" /> <span>5. Registrar lecturas finales</span></div>
+              <button class="btn-sm-action mt-2"><i class="fa-solid fa-plus"></i> Agregar paso</button>
+            </div>
+            <div class="mt-3">
+              <h6><i class="fa-solid fa-lock"></i> Permiso de Trabajo (PTW)</h6>
+              <div class="ptw-options">
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="ptw-alt" /><label class="form-check-label" for="ptw-alt">Trabajo en Altura</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="ptw-elec" /><label class="form-check-label" for="ptw-elec">Alta Tensión (Lockout/Tagout)</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="ptw-conf" /><label class="form-check-label" for="ptw-conf">Espacio Confinado</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="ptw-hot" /><label class="form-check-label" for="ptw-hot">Trabajo en Caliente</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary-action" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn-primary-action" onclick="saveOT()"><i class="fa-solid fa-save"></i> Crear OT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Notifications Offcanvas -->
+<div class="offcanvas offcanvas-end cmms-offcanvas" tabindex="-1" id="notificationsPanel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title"><i class="fa-solid fa-bell"></i> Notificaciones</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="notif-item critical">
+      <div class="notif-icon"><i class="fa-solid fa-fire"></i></div>
+      <div class="notif-body"><strong>Temperatura crítica</strong> — Generador Principal: 85°C<br><small>Hace 2 minutos</small></div>
+    </div>
+    <div class="notif-item warning">
+      <div class="notif-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <div class="notif-body"><strong>Stock bajo</strong> — Filtros HVAC 16x20: 2 unidades<br><small>Hace 15 minutos</small></div>
+    </div>
+    <div class="notif-item warning">
+      <div class="notif-icon"><i class="fa-solid fa-clock"></i></div>
+      <div class="notif-body"><strong>Contrato próximo a vencer</strong> — Póliza elevadores en 7 días<br><small>Hace 1 hora</small></div>
+    </div>
+    <div class="notif-item info">
+      <div class="notif-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="notif-body"><strong>PM Completado</strong> — Revisión HVAC Biblioteca<br><small>Hace 2 horas</small></div>
+    </div>
+    <div class="notif-item info">
+      <div class="notif-icon"><i class="fa-solid fa-certificate"></i></div>
+      <div class="notif-body"><strong>Certificación vence pronto</strong> — Ana Rodríguez: Electricidad en 30 días<br><small>Hace 3 horas</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- Building Tooltip Backdrop -->
+<div id="tooltipBackdrop" style="display:none;position:fixed;inset:0;z-index:900;" onclick="closeBuildingTooltip()"></div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/digital-twin.js"></script>
+<script src="js/workorders.js"></script>
+<script src="js/modules.js"></script>
+</body>
+</html>

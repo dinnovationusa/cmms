@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Innovation Solutions SAC | CMMS & EAM de Última Generación</title>
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7b2ff7;
+            --accent: #ff4d4d;
+            --success: #00ff88;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            background: rgba(5, 5, 5, 0.9); backdrop-filter: blur(12px);
+            z-index: 1000; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-size: 24px; font-weight: 800; color: white; letter-spacing: 2px; }
+        .logo span { color: var(--primary); }
+        .nav-links a { color: var(--text); text-decoration: none; margin-left: 30px; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        section {
+            padding: 120px 8% 80px 8%;
+            display: flex; flex-direction: column; justify-content: center;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+        section.min-height { min-height: 100vh; }
+
+        .bg-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; z-index: 0;
+        }
+        .bg-overlay::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 5, 0.85); 
+        }
+        .content-wrapper { position: relative; z-index: 1; }
+
+        h1 {
+            font-size: 3.5rem; font-weight: 800;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 20px; line-height: 1.1;
+        }
+
+        h2 { font-size: 2.5rem; color: white; margin-bottom: 40px; border-left: 5px solid var(--primary); padding-left: 20px; }
+        h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 15px; }
+        p { margin-bottom: 20px; max-width: 900px; }
+        .highlight { color: var(--primary); font-weight: 700; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+        .grid-modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+
+        .card {
+            background: var(--glass); border: 1px solid var(--border);
+            padding: 30px; border-radius: 15px; transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1); border-color: var(--primary); }
+
+        .img-fluid { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); object-fit: cover; }
+        .img-reference { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; opacity: 0.85; transition: opacity 0.3s; }
+        .img-reference:hover { opacity: 1; }
+
+        /* NUEVO: Avatar Placeholder para los fundadores */
+        .avatar-placeholder {
+            width: 100%; height: 200px; 
+            background: linear-gradient(145deg, rgba(123, 47, 247, 0.2), rgba(0, 212, 255, 0.1));
+            border: 2px dashed var(--secondary); 
+            border-radius: 10px; 
+            display: flex; align-items: center; justify-content: center;
+            font-size: 5rem; color: rgba(255, 255, 255, 0.3); 
+            margin-bottom: 20px;
+            font-weight: bold; font-family: monospace;
+        }
+
+        .profile-card {
+            background: linear-gradient(145deg, rgba(123, 47, 247, 0.1), rgba(0, 212, 255, 0.1));
+            border: 1px solid var(--secondary); padding: 30px; border-radius: 20px;
+        }
+
+        .trayectoria {
+            margin-top: 20px; padding: 20px; background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px; border-left: 3px solid var(--accent);
+        }
+        .trayectoria ul { list-style: none; margin-top: 10px; }
+        .trayectoria li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .trayectoria li::before { content: '▶'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; top: 3px; }
+
+        .module-container { margin-top: 20px; display: grid; gap: 25px; }
+        
+        .module-box {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border-left: 4px solid var(--primary); padding: 25px; border-radius: 0 10px 10px 0;
+        }
+        .module-box h3 { margin-bottom: 10px; font-size: 1.1rem; }
+        .module-box ul { padding-left: 20px; }
+        .module-box li { margin-bottom: 6px; color: #bbb; font-size: 0.95rem; }
+        .module-box li strong { color: white; }
+
+        .module-box.tech-module { border-left-color: var(--secondary); background: linear-gradient(90deg, rgba(123, 47, 247, 0.1), transparent); }
+        .module-box.compliance-module { border-left-color: var(--success); background: linear-gradient(90deg, rgba(0, 255, 136, 0.05), transparent); }
+        
+        .definition-box {
+            background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px; margin-bottom: 15px;
+            font-style: italic; color: #aaa; border-left: 2px solid #666;
+        }
+        .definition-box strong { color: white; font-style: normal; }
+
+        .tech-badge {
+            background: rgba(255,255,255,0.1); padding: 15px; text-align: center;
+            border-radius: 8px; font-weight: bold; font-size: 0.9rem; border: 1px solid transparent;
+        }
+
+        .contact-global-card {
+            background: rgba(10,10,10,0.9); border: 1px solid var(--border);
+            padding: 25px; border-radius: 15px; text-align: left; transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        .contact-global-card:hover { border-color: var(--primary); background: rgba(0, 212, 255, 0.1); }
+        .contact-flag { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+        .contact-title { color: white; font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; display: block; }
+        .contact-detail { font-size: 0.9rem; color: #aaa; margin-bottom: 8px; display: block; }
+        .contact-detail strong { color: #ddd; }
+        .contact-email { color: var(--primary); text-decoration: none; font-weight: bold; }
+        .contact-email:hover { text-decoration: underline; }
+        .schedule { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); font-size: 0.8rem; color: #777; }
+
+        .btn-demo {
+            display: inline-block;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(90deg, var(--accent), #ff8844);
+            border-radius: 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.4);
+            transition: all 0.3s ease;
+            margin: 40px auto;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        .btn-demo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 77, 77, 0.7);
+            background: linear-gradient(90deg, #ff8844, var(--accent));
+        }
+
+        @media (max-width: 992px) {
+            .grid-2, .grid-4, .grid-5, .grid-modules { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+            section { padding: 100px 5% 50px 5%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Digitalinnovation<span>.agency</span></div>
+        <div class="nav-links">
+            <a href="#problema">El Problema</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#modulos">Módulos</a>
+            <a href="#tecnologia">Tecnología</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="min-height">
+        <div class="bg-overlay" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+        <div class="content-wrapper">
+            <h1>CMMS & EAM de Última Generación para Universidades</h1>
+            <p style="font-size: 1.2rem; max-width: 900px;">
+                De la reacción a la predicción. Trasladamos la <span class="highlight">robustez industrial minera y aeroespacial</span> a la gestión de infraestructura educativa, potenciada por <span class="highlight">Odoo 19, Gemelos Digitales e Inteligencia Artificial</span>.
+            </p>
+            <br>
+            <a href="#nosotros" style="display: inline-block; padding: 15px 40px; background: var(--primary); color: #000; text-decoration: none; font-weight: bold; border-radius: 30px;">Descubre Nuestra Trayectoria</a>
+        </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section id="problema">
+        <div class="grid-2">
+            <div>
+                <h2>¿Cómo se gestiona el mantenimiento hoy?</h2>
+                <p>La mayoría de instituciones educativas operan en la "era oscura" del mantenimiento, generando sobrecostos y afectando la experiencia del alumno.</p>
+                <div style="margin-top: 30px;">
+                    <div class="card" style="border-left: 3px solid var(--accent); margin-bottom: 15px;">
+                        <h3>Reactividad Total</h3>
+                        <p style="margin:0;">Nos enteramos de que el equipo falló cuando el profesor detiene la clase.</p>
+                    </div>
+                    <div class="card" style="border-left: 3px solid var(--accent); margin-bottom: 15px;">
+                        <h3>Silos de Información</h3>
+                        <p style="margin:0;">Ingeniería, Logística y Finanzas trabajan en Excel desconectados.</p>
+                    </div>
+                    <div class="card" style="border-left: 3px solid var(--accent);">
+                        <h3>Inventario Fantasma</h3>
+                        <p style="margin:0;">No se sabe qué repuestos existen en el almacén hasta hacer un inventario físico.</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mantenimiento caótico" class="img-fluid">
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros">
+        <h2>Quiénes Somos: Ingeniería de Alta Tecnología</h2>
+        <p>No somos un proveedor de software tradicional. Somos un hub de ingeniería que fusiona la rigurosidad de sistemas clase mundial (Datastream/Mincom) con la IA moderna.</p>
+        
+        <div class="grid-2" style="margin-top: 40px;">
+            <!-- JIMMY LUGO -->
+            <div class="profile-card">
+                <img src="jimmylugo.jpeg" alt="Jimmy Lugo" class="img-portrait">
+                <h3>Jimmy Lugo</h3>
+                <p><strong>Co-Fundador | Ingeniero Industrial | MBA Centrum</strong></p>
+                <p>Amplia trayectoria en gestión estratégica de operaciones, logística y transformación digital. Visión de negocio enfocada en el ROI operativo y la excelencia en la gestión de activos.</p>
+                <div class="trayectoria">
+                    <strong style="color:var(--accent); display:block; margin-bottom:10px;">Experiencia y Liderazgo:</strong>
+                    <ul>
+                        <li>Liderazgo en implementación de sistemas ERP y EAM a nivel corporativo.</li>
+                        <li>Optimización de procesos logísticos y de suministro.</li>
+                        <li>Gestión de proyectos de alta complejidad en sectores mineros, industriales y educativos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- JORGE TOLEDO -->
+            <div class="profile-card">
+                <img src="JORGETOLEDO.jpeg" alt="Jorge Toledo" class="img-portrait">
+                <h3>Jorge Toledo</h3>
+                <p><strong>Co-Fundador | Ing. Industrial y de Sistemas | MBA Centrum | M. Supply Chain (Universidad Pacifico)</strong></p>
+                <p>Experto en arquitectura de software, integración de tecnologías de vanguardia (IoT, 3D, IA) y optimización de supply chains. Puente perfecto entre la ingeniería de procesos y el desarrollo tecnológico.</p>
+                <div class="trayectoria">
+                    <strong style="color:var(--accent); display:block; margin-bottom:10px;">Experiencia y Liderazgo:</strong>
+                    <ul>
+                        <li>Diseño de arquitecturas de sistemas para miles de transacciones diarias.</li>
+                        <li>Implementación de estrategias de Supply Chain y Machine Learning.</li>
+                        <li>Liderazgo técnico en automatización industrial y desarrollo de Gemelos Digitales.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 40px; background: linear-gradient(90deg, rgba(255, 77, 77, 0.1), transparent); border-color: var(--accent); overflow: hidden;">
+            <div class="grid-2" style="gap: 0;">
+                <div style="padding: 30px;">
+                    <h3 style="color: white; font-size: 1.5rem;">Nuestra Huella en Operaciones de Clase Mundial</h3>
+                    <p style="color: #ccc; font-size: 1.1rem;">Llevamos la misma estructura que exigieron estos gigantes al sector educativo:</p>
+                    <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px;">⛏️ <strong>Minera Barrick</strong><br><span style="color:#aaa; font-size:0.9rem;">(Pierina)</span></div>
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px;">⛏️ <strong>Buenaventura</strong><br><span style="color:#aaa; font-size:0.9rem;">(Orcopampa & Uchuchacua)</span></div>
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px;">🚁 <strong>Aviación Policial</strong><br><span style="color:#aaa; font-size:0.9rem;">(Perú)</span></div>
+                        <div style="background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px;">⚡ <strong>Aguaytía Energy</strong><br><span style="color:#aaa; font-size:0.9rem;">(Oil & Gas)</span></div>
+                    </div>
+                </div>
+                <div style="position: relative; min-height: 300px;">
+                    <img src="https://images.unsplash.com/photo-1579547945413-497e1b99dac0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Industria" class="img-fluid" style="position: absolute; width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECNOLOGÍA -->
+    <section id="tecnologia">
+        <div class="bg-overlay" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+        <div class="content-wrapper">
+            <h2>Nuestro ADN Tecnológico</h2>
+            <p>Construimos sobre bases sólidas y evolucionamos con lo último en desarrollo web y IA.</p>
+            <div class="grid-5" style="margin-top: 30px;">
+                <div class="tech-badge" style="border: 1px solid var(--primary); color: var(--primary);">Core Base<br><strong style="color:white;">Odoo Community</strong></div>
+                <div class="tech-badge" style="border: 1px solid var(--primary); color: var(--primary);">Evolución<br><strong style="color:white;">Odoo 19 AI</strong></div>
+                <div class="tech-badge" style="border: 1px solid var(--secondary); color: var(--secondary);">Frontend Avanzado<br><strong style="color:white;">Angular 20+</strong></div>
+                <div class="tech-badge" style="border: 1px solid var(--secondary); color: var(--secondary);">Entornos 3D<br><strong style="color:white;">React / Three.js</strong></div>
+                <div class="tech-badge" style="border: 1px solid var(--accent); color: var(--accent);">Backend & APIs<br><strong style="color:white;">Node.js / Python</strong></div>
+                <div class="tech-badge" style="border: 1px solid var(--accent); color: var(--accent);">Cerebro ML<br><strong style="color:white;">TensorFlow</strong></div>
+                <div class="tech-badge" style="border: 1px solid #fff; color: #fff;">Gemelos Digitales<br><strong style="color:white;">Azure IoT</strong></div>
+                <div class="tech-badge" style="border: 1px solid #fff; color: #fff;">Móvil Field<br><strong style="color:white;">Flutter</strong></div>
+                <div class="tech-badge" style="border: 1px solid #555; color: #aaa;">Bases de Datos<br><strong style="color:white;">PostgreSQL / Oracle</strong></div>
+                <div class="tech-badge" style="border: 1px solid #555; color: #aaa;">DevOps<br><strong style="color:white;">Docker / Git</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÓDULOS COMPLETOS -->
+    <section id="modulos">
+        <div class="bg-overlay" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2050&q=80'); opacity: 0.3;"></div>
+        <div class="content-wrapper">
+            <h2>Los 16 Módulos de Nuestro EAM/CMMS</h2>
+            <p>Una suite completa diseñada para la complejidad del Campus Universitario, desde el activo físico hasta el cumplimiento legal.</p>
+
+            <div class="grid-modules module-container">
+                <div class="module-box">
+                    <h3>1. Gestión de Activos y Jerarquía (Estilo MP5)</h3>
+                    <ul>
+                        <li><strong>Estructura Padre-Hijo Infinita:</strong> Campus > Edificio > Piso > Aula > Equipo.</li>
+                        <li><strong>Multi-Categorización:</strong> Infraestructura, Biomédicos, Flota, Redes.</li>
+                        <li><strong>Fichas Técnicas y QR:</strong> Almacenamiento de manuales y planos.</li>
+                        <li><strong>Trazabilidad del Ciclo de Vida:</strong> Adquisición hasta disposición final.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>2. Gestión de Órdenes de Trabajo (OT)</h3>
+                    <ul>
+                        <li><strong>Flujo de Vida Estricto:</strong> Solicitud -> Planificación -> Ejecución -> Firma digital.</li>
+                        <li><strong>Tipología de OT:</strong> Correctivas, Preventivas, Emergentes, Menores.</li>
+                        <li><strong>Asignación de Recursos:</strong> Técnicos, cuadrillas, materiales y herramientas.</li>
+                        <li><strong>Registro Fotográfico:</strong> Evidencia "Antes y Después" adjunta al activo.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>3. Mantenimiento Preventivo y Predictivo</h3>
+                    <ul>
+                        <li><strong>Generador de Frecuencias:</strong> Basado en tiempo, uso (horas) o kilometraje.</li>
+                        <li><strong>Sensibilidad Académica:</strong> Bloqueo automático de ruidos durante exámenes.</li>
+                        <li><strong>Rutas de Mantenimiento:</strong> Agrupación geográfica de inspecciones.</li>
+                        <li><strong>Checklists:</strong> Pasos exactos obligatorios para garantizar calidad.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>4. Gestión de Inventario y Almacén</h3>
+                    <ul>
+                        <li><strong>Multi-Almacén:</strong> Bodega central vs. Bodegas por facultad.</li>
+                        <li><strong>Reserva de Materiales:</strong> Congela repuestos lógicamente al planificar OT.</li>
+                        <li><strong>Kits de Mantenimiento:</strong> Paquetes de repuestos pre-empacados.</li>
+                        <li><strong>Puntos de Reorden:</strong> Alertas automáticas de stock mínimo.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>5. Gestión de Compras y Adquisiciones</h3>
+                    <ul>
+                        <li><strong>Flujo REQ a PO:</strong> Requisición -> Aprobación en cadena -> Orden de Compra.</li>
+                        <li><strong>Comparación de Cotizaciones:</strong> Múltiples proveedores en un mismo documento.</li>
+                        <li><strong>Recepción contra Orden:</strong> Control estricto de lo que llega vs. lo pedido.</li>
+                        <li><strong>Integración Financiera:</strong> Conexión directa con cuentas por pagar.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>6. Gestión de Recursos Humanos y Labor</h3>
+                    <ul>
+                        <li><strong>Gestión de Cuadrillas:</strong> Registro de oficios (Electricista, Mecánico).</li>
+                        <li><strong>Control de Horas:</strong> Registro de horas normales y extras por OT.</li>
+                        <li><strong>Disponibilidad y Turnos:</strong> Calendarios de vacaciones y descansos.</li>
+                        <li><strong>Certificaciones:</strong> Bloqueo si un técnico no está certificado para un equipo.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>7. Portal Web Auto-Servicio (Helpdesk)</h3>
+                    <ul>
+                        <li><strong>Interfaz para Usuarios:</strong> Profesores o alumnos reportan fallos vía web.</li>
+                        <li><strong>Seguimiento en Tiempo Real:</strong> El solicitante ve el estado de su reparación.</li>
+                        <li><strong>Encuestas de Satisfacción:</strong> Calificación automática del técnico.</li>
+                        <li><strong>Base de Conocimiento:</strong> Artículos de autoayuda (ej. "Usar proyector").</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>8. Contratos y SLAs Externos</h3>
+                    <ul>
+                        <li><strong>Control de SLAs:</strong> Escalamiento automático si el proveedor no responde a tiempo.</li>
+                        <li><strong>Vencimiento de Pólizas:</strong> Alertas de seguros y pólizas de mantenimiento.</li>
+                        <li><strong>Evaluación de Proveedores:</strong> KPIs de tiempo de respuesta y calidad.</li>
+                        <li><strong>Medición de Costos:</strong> Externalizar vs. Hacer interno.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>9. Inteligencia de Negocios (BI) y Reportería</h3>
+                    <ul>
+                        <li><strong>Dashboard Ejecutivo:</strong> Mapa del campus con "heatmaps" de fallas.</li>
+                        <li><strong>KPIs de Clase Mundial:</strong> MTBF (Confiabilidad), MTTR (Velocidad), Backlog.</li>
+                        <li><strong>Cumplimiento MP:</strong> % real de preventivo ejecutado a tiempo.</li>
+                        <li><strong>Análisis de Causa Raíz:</strong> Módulos Ishikawa, 5 Porqués integrados.</li>
+                    </ul>
+                </div>
+                <div class="module-box tech-module">
+                    <div class="grid-2" style="gap: 20px;">
+                        <div>
+                            <h3>10. Visores 2D y 3D (BIM)</h3>
+                            <ul>
+                                <li><strong>Visor 2D:</strong> Clic en plano SVG/DXF para ver activos.</li>
+                                <li><strong>Modelado 3D:</strong> Oculte techos para ver tuberías ocultas.</li>
+                                <li><strong>Código de Colores:</strong> Verde/Rojo según estado del equipo.</li>
+                            </ul>
+                        </div>
+                        <div><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="3D BIM" class="img-reference"></div>
+                    </div>
+                </div>
+                <div class="module-box tech-module">
+                    <div class="grid-2" style="gap: 20px;">
+                        <div><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Digital Twin Data" class="img-reference"></div>
+                        <div>
+                            <h3>11. Gemelos Digitales (Digital Twins)</h3>
+                            <ul>
+                                <li><strong>Gemelo en Vivo:</strong> HUD flotante muestra Temp/Vibración actual.</li>
+                                <li><strong>Simulación "What-If":</strong> Impacto si falla el generador principal.</li>
+                                <li><strong>Basado en Condición:</strong> Degradación visual de tuberías.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-box tech-module">
+                    <div class="grid-2" style="gap: 20px;">
+                        <div>
+                            <h3>12. IA y Machine Learning</h3>
+                            <ul>
+                                <li><strong>Clasificación NLP:</strong> "Hace calor" -> Detecta HVAC urgente.</li>
+                                <li><strong>Mantenimiento Predictivo:</strong> "89% probabilidad de falla".</li>
+                                <li><strong>Visión por Computadora:</strong> Foto de pieza -> Identifica repuesto.</li>
+                            </ul>
+                        </div>
+                        <div><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AI" class="img-reference"></div>
+                    </div>
+                </div>
+                <div class="module-box tech-module">
+                    <h3>13. Realidad Aumentada y Asistencia Remota</h3>
+                    <ul>
+                        <li><strong>See-What-I-See:</strong> Experto dibuja flechas en pantalla del técnico en campo.</li>
+                        <li><strong>Vista AR "Rayos X":</strong> Superponer tuberías ocultas del BIM en paredes reales.</li>
+                        <li><strong>Manuales Interactivos:</strong> Escanear equipo para desplegar animaciones 3D.</li>
+                    </ul>
+                </div>
+                <div class="module-box">
+                    <h3>14. Programación Avanzada y Gantt</h3>
+                    <ul>
+                        <li><strong>Gantt Interactivo:</strong> Programación visual Drag & Drop.</li>
+                        <li><strong>Nivelación de Recursos:</strong> Alerta si asignas dos OTs al mismo técnico.</li>
+                        <li><strong>Restricciones Calendario:</strong> Bloqueos grises durante exámenes.</li>
+                        <li><strong>Rutas Optimizadas:</strong> Cálculo de distancia para agrupar OTs.</li>
+                    </ul>
+                </div>
+                <div class="module-box compliance-module">
+                    <h3>15. Sostenibilidad (ESG)</h3>
+                    <div class="definition-box">
+                        <strong>¿Qué es ESG?</strong> Environmental, Social, and Governance. Criterios para evaluar el impacto institucional. Nos enfocamos en reducir la huella de carbono (E) y asegurar la transparencia en la gestión (G).
+                    </div>
+                    <ul>
+                        <li><strong>Dashboard de Energía:</strong> Demuestre cómo una OT de limpieza bajó el consumo un 15%.</li>
+                        <li><strong>Desechos Peligrosos:</strong> Manifiestos legales automáticos para químicos de lab.</li>
+                    </ul>
+                </div>
+                <div class="module-box compliance-module">
+                    <h3>16. Gobernanza, Riesgo y Cumplimiento (GRC)</h3>
+                    <div class="definition-box">
+                        <strong>¿Qué es GRC?</strong> Governance, Risk, and Compliance. Alinea la estrategia con normativas legales (ISO, NFPA), gestionando riesgos operativos (ej. accidentes por falta de mantenimiento).
+                    </div>
+                    <ul>
+                        <li><strong>Matriz de Cumplimiento:</strong> Checklists atados a normativas específicas.</li>
+                        <li><strong>Auditorías Automatizadas:</strong> Reportes para entes acreditadores universitarios.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO GLOBAL CON MAPA MUNDI -->
+    <section id="contacto" style="background: #020202;">
+        <div class="bg-overlay" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');"></div>
+        
+        <div class="content-wrapper">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="border: none; padding: 0; text-align: center;">Presencia Global</h2>
+                <p style="text-align: center; margin: 0 auto; max-width: 700px;">Conectamos talento y tecnología a través de nuestras sedes estratégicamente ubicadas en América, ofreciendo soporte 24/7.</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="contact-global-card">
+                    <span class="contact-flag">🇺🇸</span>
+                    <span class="contact-title">Texas, USA</span>
+                    <span class="contact-detail"><strong>Teléfono Principal:</strong><br>+1 (346) 366-1414</span>
+                    <span class="contact-detail"><strong>WhatsApp Business:</strong><br>+1 (346) 366-1414</span>
+                    <a href="mailto:texas@digitalinnovation.com" class="contact-email contact-detail">texas@digitalinnovation.com</a>
+                    <div class="schedule">Lun-Vie: 8:00 AM - 6:00 PM (CST)</div>
+                </div>
+
+                <div class="contact-global-card">
+                    <span class="contact-flag">🇻🇪</span>
+                    <span class="contact-title">Caracas, Venezuela</span>
+                    <span class="contact-detail"><strong>Teléfono Principal:</strong><br>+58 (412) 927-2908</span>
+                    <span class="contact-detail"><strong>WhatsApp Business:</strong><br>+58 (412) 927-2908</span>
+                    <a href="mailto:venezuela@digitalinnovation.com" class="contact-email contact-detail">venezuela@digitalinnovation.com</a>
+                    <div class="schedule">Lun-Vie: 8:00 AM - 5:00 PM (VET)</div>
+                </div>
+
+                <div class="contact-global-card">
+                    <span class="contact-flag">🇨🇴</span>
+                    <span class="contact-title">Bogotá, Colombia</span>
+                    <span class="contact-detail"><strong>Teléfono Principal:</strong><br>+57 (304) 2799232</span>
+                    <span class="contact-detail"><strong>WhatsApp Business:</strong><br>+57 (304) 2799232</span>
+                    <a href="mailto:colombia@digitalinnovation.com" class="contact-email contact-detail">colombia@digitalinnovation.com</a>
+                    <div class="schedule">Lun-Vie: 8:00 AM - 5:00 PM (COT)</div>
+                </div>
+
+                <div class="contact-global-card">
+                    <span class="contact-flag">🇵🇪</span>
+                    <span class="contact-title">Lima, Perú (Sede Principal)</span>
+                    <span class="contact-detail"><strong>Teléfono Principal:</strong><br>+51 (1) 900-485-113</span>
+                    <span class="contact-detail"><strong>WhatsApp Business:</strong><br>+51 (1) 900-485-113</span>
+                    <a href="mailto:peru@digitalinnovation.com" class="contact-email contact-detail">peru@digitalinnovation.com</a>
+                    <div class="schedule">Lun-Vie: 8:00 AM - 5:00 PM (PET)</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://digitalinnovation.agency" target="_blank" style="font-size: 1.2rem; color: var(--primary); text-decoration: none; font-weight: bold;">🌐 Visita nuestro sitio web: digitalinnovation.agency</a>
+            </div>
+
+            <!-- BOTON VER DEMO -->
+            <a href="demo.html" class="btn-demo">
+                🚀 VER DEMO
+            </a>
+        </div>
+    </section>
+
+    <footer style="padding: 30px; text-align: center; background: #000; color: #555; font-size: 0.9rem; position: relative; z-index: 2;">
+        &copy; 2026 Digital Innovation Solutions SAC. Todos los derechos reservados. Tecnología de clase mundial para instituciones de clase mundial.
+    </footer>
+
+</body>
+</html>
